@@ -9,6 +9,16 @@
 #' @param n.ahead Integer specifying the steps ahead, i.e. the horizon of the FEVD.
 #' @param ... Currently not used.
 #'
+#' @details If all \eqn{S \ge K} shocks are identified, the forecast error variance 
+#'   is calculated from the structural model, i.e. by the model-implied covariance 
+#'   matrix \eqn{B B'} of the reduced-form errors. In accordance with \strong{vars} 
+#'   and \strong{svars}, the contributions thus add up to 100\%, also under 
+#'   over-identifying restrictions. In case of partial identification \eqn{S < K}, 
+#'   the forecast error variance is calculated from the estimated covariance matrix 
+#'   \eqn{\hat{\Sigma}_{u}} that has been used in the identification procedure, 
+#'   i.e. '\code{cov_u}' for proxy SVAR models and '\code{SIGMA}' otherwise. 
+#'   The contributions of the identified shocks then add up to less than 100\%.
+#'
 #' @return A list of class '\code{svarfevd}' holding the forecast error variance decomposition 
 #'   of each variable as a '\code{data.frame}'.
 #'
@@ -42,7 +52,6 @@ fevd.id <- function(x, n.ahead=10, ...){
   x = as.varx(x)
   A = x$A
   B = x$B
-  SIGMA = x$SIGMA
   dim_p = x$dim_p
   dim_K = nrow(A)
   dim_S = ncol(B)
@@ -51,6 +60,14 @@ fevd.id <- function(x, n.ahead=10, ...){
   # names for variables and for shocks
   names_k = if( !is.null(rownames(A)) ){ rownames(A) }else{ paste0("y[ ", 1:dim_K, " ]") }
   names_s = if( !is.null(colnames(B)) ){ colnames(B) }else{ paste0("epsilon[ ", 1:dim_S, " ]") }
+  
+  # residual covariance matrix
+  if(dim_S >= dim_K){
+    Ucov = tcrossprod(B)  # model-implied, in accordance with vars and svars
+  }else{
+    cov_u = if( is.null(x$args_id$cov_u) ){ "SIGMA" }else{ x$args_id$cov_u }
+    Ucov  = x[[cov_u]]    # estimate used for the partial identification of B
+  }
   
   # calculate the FEVD, from Luetkepohl 2005:64, Eq.2.3.37 / Jentsch, Lunsford 2022:6, Ch.2.3
   R.vma  = aux_var2vma(A=A, B=B, dim_p=dim_p, n.ahead=n.ahead)
@@ -61,8 +78,7 @@ fevd.id <- function(x, n.ahead=10, ...){
     fev_total = 0  # mean square error of variable 'k' at step 'j'
     for(j in idx_h){
       fev_shock = colSums(THETA_sq[1:j, , drop=FALSE])
-      fev_total = fev_total + c(R.vma$PHI[k, ,j] %*% SIGMA %*% R.vma$PHI[k, ,j])
-      ###fev_total = sum(THETA_sq[1:j, ])  # faster but ignores FEV from unidentified shocks
+      fev_total = fev_total + c(R.vma$PHI[k, ,j] %*% Ucov %*% R.vma$PHI[k, ,j])
       result[[k]][j, ] = 100 * fev_shock / fev_total
     }
   }
@@ -113,6 +129,7 @@ plot.svarfevd <- function(x, ...){
     labs(x="Horizon", y="Contribution to FEV [in %]", fill="Shock") + 
     scale_fill_grey(labels=parse(text=names_s)) +  # Note: parse() sets a time stamp such that
     scale_x_continuous(breaks=integer_breaks()) +  # ... the ggplot objects cannot be all.equal().
+    expand_limits(y=c(0, 100)) +  # full 0-100% range under partial identification, too
     theme_bw() + 
     theme(legend.title=element_blank())
 }

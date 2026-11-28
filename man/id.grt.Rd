@@ -8,6 +8,7 @@ id.grt(
   x,
   LR = NULL,
   SR = NULL,
+  cov_u = "OMEGA",
   start = NULL,
   max.iter = 100,
   conv.crit = 1e-07,
@@ -21,6 +22,12 @@ or any other that will be \link[=as.varx]{coerced} to '\code{varx}'.}
 \item{LR}{Matrix. The restricted long-run impact matrix.}
 
 \item{SR}{Matrix. The restricted contemporaneous impact matrix.}
+
+\item{cov_u}{Character. Selection of the estimated residual covariance matrix \eqn{\hat{\Sigma}_{u}} 
+to be used in the identification procedure. 
+Either \code{'OMEGA'} (the default) for \eqn{\hat{U} \hat{U}'/T} as used in \code{\link[vars]{SVEC}}
+or \code{'SIGMA'} for \eqn{\hat{U}\hat{U}'/(T-n_{z})}, which corrects for the number of regressors \eqn{n_z}. 
+Both character options refer to the name of the respective estimate in the '\code{varx}' object.}
 
 \item{start}{Vector. The starting values for \eqn{\gamma}, 
 set by \code{\link[stats]{rnorm}} if \code{NULL} (the default).}

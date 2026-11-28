@@ -109,6 +109,11 @@ pid.chol <- function(x, order_k=NULL){
 #'   Panel of VAR objects estimated under rank-restriction.
 #' @param LR Matrix. The restricted long-run impact matrix.
 #' @param SR Matrix. The restricted contemporaneous impact matrix.
+#' @param cov_u Character. Selection of the estimated residual covariance matrices \eqn{\hat{\Sigma}_{u,i}} 
+#'   to be used in the identification procedure. 
+#'   Either \code{'OMEGA'} (the default) for \eqn{\hat{U}_i \hat{U}_i'/T_i} as used in \code{\link[vars]{SVEC}}
+#'   or \code{'SIGMA'} for \eqn{\hat{U}_i \hat{U}_i'/(T_i - n_{z,i})}, which corrects for the number of regressors \eqn{n_{z,i}}. 
+#'   Both character options refer to the name of the respective estimate in the '\code{varx}' objects.
 #' @param start Vector. The starting values for \eqn{\gamma}, 
 #'   set by \code{\link[stats]{rnorm}} if \code{NULL} (the default).
 #' @param max.iter Integer. The maximum number of iterations.
@@ -171,7 +176,7 @@ pid.chol <- function(x, order_k=NULL){
 #' @family panel identification functions
 #' @export
 #' 
-pid.grt <- function(x, LR=NULL, SR=NULL, start=NULL, max.iter=100, conv.crit=1e-07, maxls=1.0){ 
+pid.grt <- function(x, LR=NULL, SR=NULL, cov_u="OMEGA", start=NULL, max.iter=100, conv.crit=1e-07, maxls=1.0){ 
   # define
   x = as.pvarx(x)
   dim_K = nrow(x$A)
@@ -188,7 +193,7 @@ pid.grt <- function(x, LR=NULL, SR=NULL, start=NULL, max.iter=100, conv.crit=1e-
     XI = aux_vec2vma(GAMMA=x$VECM$GAMMA, alpha_oc=alpha_oc, beta_oc=beta_oc, dim_p=dim_p, B=NULL, n.ahead="XI")
     
     # identify via FIML scoring algorithm
-    GRT = aux_idGRT(OMEGA=x$VECM$OMEGA, XI=XI, dim_T=dim_T, LR=LR, SR=SR, 
+    GRT = aux_idGRT(Ucov=x[[cov_u]], XI=XI, dim_T=dim_T, LR=LR, SR=SR, 
                     start=start, max.iter=max.iter, conv.crit=conv.crit, maxls=maxls)
     
     # add to "varx"-object
@@ -201,7 +206,7 @@ pid.grt <- function(x, LR=NULL, SR=NULL, start=NULL, max.iter=100, conv.crit=1e-
   }
   
   # calculate structural impact matrices
-  args_id  = list(method="SVECM", SR=SR, LR=LR, start=start, max.iter=max.iter, conv.crit=conv.crit, maxls=maxls)
+  args_id  = list(method="SVECM", SR=SR, LR=LR, cov_u=cov_u, start=start, max.iter=max.iter, conv.crit=conv.crit, maxls=maxls)
   x$L.varx = lapply(x$L.varx, function(x_i) idf(x_i))
   
   # estimate panel mean group

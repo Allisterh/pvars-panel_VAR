@@ -102,6 +102,11 @@ id.iv <- function(x, iv, S2=c("MR", "JL", "NQ", "LT"), cov_u="OMEGA", dim_K1=NUL
 #'   or any other that will be \link[=as.varx]{coerced} to '\code{varx}'.
 #' @param LR Matrix. The restricted long-run impact matrix.
 #' @param SR Matrix. The restricted contemporaneous impact matrix.
+#' @param cov_u Character. Selection of the estimated residual covariance matrix \eqn{\hat{\Sigma}_{u}} 
+#'   to be used in the identification procedure. 
+#'   Either \code{'OMEGA'} (the default) for \eqn{\hat{U} \hat{U}'/T} as used in \code{\link[vars]{SVEC}}
+#'   or \code{'SIGMA'} for \eqn{\hat{U}\hat{U}'/(T-n_{z})}, which corrects for the number of regressors \eqn{n_z}. 
+#'   Both character options refer to the name of the respective estimate in the '\code{varx}' object.
 #' @param start Vector. The starting values for \eqn{\gamma}, 
 #'   set by \code{\link[stats]{rnorm}} if \code{NULL} (the default).
 #' @param max.iter Integer. The maximum number of iterations.
@@ -153,7 +158,7 @@ id.iv <- function(x, iv, S2=c("MR", "JL", "NQ", "LT"), cov_u="OMEGA", dim_K1=NUL
 #' @family identification functions
 #' @export
 #' 
-id.grt <- function(x, LR=NULL, SR=NULL, start=NULL, max.iter=100, conv.crit=1e-07, maxls=1.0){
+id.grt <- function(x, LR=NULL, SR=NULL, cov_u="OMEGA", start=NULL, max.iter=100, conv.crit=1e-07, maxls=1.0){
   # define
   x = as.varx(x)
   dim_K = x$dim_K  # number of endogenous variables
@@ -166,14 +171,14 @@ id.grt <- function(x, LR=NULL, SR=NULL, start=NULL, max.iter=100, conv.crit=1e-0
   XI = aux_vec2vma(GAMMA=x$VECM$GAMMA, alpha_oc=alpha_oc, beta_oc=beta_oc, dim_p=dim_p, B=NULL, n.ahead="XI")
   
   # identify via FIML scoring algorithm
-  GRT = aux_idGRT(OMEGA=x$VECM$OMEGA, XI=XI, dim_T=dim_T, LR=LR, SR=SR, 
+  GRT = aux_idGRT(Ucov=x[[cov_u]], XI=XI, dim_T=dim_T, LR=LR, SR=SR, 
                   start=start, max.iter=max.iter, conv.crit=conv.crit, maxls=maxls)
   
   # return result
   x$B  = GRT$SR  # estimated B matrix (unique decomposition of the covariance matrix)
   x$SR = GRT$SR  # structural effects on impact
   x$LR = GRT$LR  # structural long-run effects
-  x$args_id = list(method="SVECM", SR=SR, LR=LR, start=start, max.iter=max.iter, conv.crit=conv.crit, maxls=maxls)
+  x$args_id = list(method="SVECM", SR=SR, LR=LR, cov_u=cov_u, start=start, max.iter=max.iter, conv.crit=conv.crit, maxls=maxls)
   class(x)  = c("id", "varx")
   return(x)
 }

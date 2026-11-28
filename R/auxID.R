@@ -439,16 +439,16 @@ aux_cvmICA <- function(eps, dd, itermax = 500, steptol = 100, iter2 = 75){
 
 
 # identify structural shocks in GRT by FIML estimation
-aux_idGRT <- function(OMEGA, XI, dim_T, LR = NULL, SR = NULL, start = NULL, max.iter = 100, conv.crit = 1e-07, maxls = 1){
+aux_idGRT <- function(Ucov, XI, dim_T, LR = NULL, SR = NULL, start = NULL, max.iter = 100, conv.crit = 1e-07, maxls = 1){
   ### scoring algorithm, from Amisano,Giannini 1997:57, ch.4.2 / Luetkepohl,Kraetzig 2004:173, ch.4.4.1
   ### SOURCE:
   ### https://github.com/cran/vars/blob/master/R/SVEC.R
   # define
-  Sigma = OMEGA  # MLE covariance matrix of residuals
+  Sigma = Ucov  # selected covariance matrix of residuals, 'OMEGA' (MLE) by default
   Xi = XI  # long-run multiplier matrix
   obs = dim_T  # number of observations without presample
-  K = nrow(OMEGA)  # number of endogenous variables
-  names_k = rownames(OMEGA)
+  K = nrow(Ucov)  # number of endogenous variables
+  names_k = rownames(Ucov)
   names_s = colnames(SR)
   
   K2 <- K^2

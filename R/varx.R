@@ -200,6 +200,10 @@ summary.varx <- function(object, ...){
 #'   lagged variables.}
 #' \item{B}{Matrix. The \eqn{(K \times S)} structural impact matrix of the SVAR model 
 #'   or an identity matrix \eqn{I_K} as a placeholder for the unidentified VAR model.}
+#' \item{Q}{Matrix. The \eqn{(K \times K)} orthogonal matrix of the identified rotation
+#'   \eqn{B = P Q}, where \eqn{P} is the lower-triangular Cholesky factor of \code{SIGMA}.
+#'   Available if transformed from an SVAR model of class '\code{svars}' that was identified 
+#'   by Cholesky decomposition, distance covariances, or Cramer-von Mises distance.}
 #' \item{beta}{Matrix. The \eqn{((K+n_{d1}) \times r)} cointegrating matrix of the VAR model 
 #'   if transformed from a rank-restricted VECM.}
 #' \item{SIGMA}{Matrix. The \eqn{(K \times K)} residual covariance matrix estimated by least-squares.}
@@ -377,7 +381,7 @@ as.varx.svecest <- function(x, ...){
   # append "id" arguments
   ### According to the arguments for bootstrapping IRF in 'vars'. 
   ### https://github.com/bpfaff/vars/blob/master/R/internal.R#L380
-  args_id = list(method="SVECM", SR=x$SRorig, LR=x$LRorig)
+  args_id = list(method="SVECM", SR=x$SRorig, LR=x$LRorig, cov_u="OMEGA")  # 'Sigma' in vars:::SVEC() is the MLE
   args_id$start     = if(is.null(x$call$start)){      NULL }else{ x$call$start }
   args_id$max.iter  = if(is.null(x$call$max.iter)){    100 }else{ x$call$max.iter }
   args_id$conv.crit = if(is.null(x$call$conv.crit)){ 1e-07 }else{ x$call$conv.crit }
@@ -396,28 +400,34 @@ as.varx.svecest <- function(x, ...){
 as.varx.svars <- function(x, dd=NULL, itermax=300, steptol=200, iter2=50, ...){
   # coerce the reduced-form VAR
   result = as.varx(x$VAR)
-  ### Note that svars (version 1.3.8) does not consider seasonal dummies or
-  ### exogenous variables after 'YLagCr()' or 'get_A_hat()'. 
+  ### Note that svars (version 1.3.12) does not consider seasonal dummies or
+  ### exogenous variables after 'YLagCr()' or 'get_A_hat()'.
   ### https://github.com/alexanderlange53/svars/blob/master/R/get_A_hat.R
+  ### Its covariance matrix 'crossprod(u)/(Tob-1-k*p)' counts a constant only,
+  ### which is why 'B' is rotated onto 'SIGMA' below.
   
-  # append "id" results
-  result$B = x$B  # structural impact matrix
-  
-  # append "id" arguments
+  # append "id" arguments and results
   if(x$method == "Cholesky"){
-    args_id = list(method=x$method, order_k=x$order_k, ...)
+    result$Q = solve(t(chol(tcrossprod(x$B))), x$B)  # orthogonal matrix under order_k
+    result$B = t(chol(result$SIGMA)) %*% result$Q    # structural impact matrix
+    args_id  = list(method=x$method, order_k=x$order_k, ...)
     
   }else if(x$method == "Distance covariances"){
-    args_id = list(method=x$method, PIT=x$PIT, n.iterations=100, ...)
+    result$Q = solve(t(chol(tcrossprod(x$B))), x$B)  # orthogonal matrix of the identified rotation
+    result$B = t(chol(result$SIGMA)) %*% result$Q    # structural impact matrix
+    args_id  = list(method=x$method, PIT=x$PIT, n.iterations=100, ...)
     
   }else if(x$method == "Cramer-von Mises distance"){
+    result$Q = solve(t(chol(tcrossprod(x$B))), x$B)  # orthogonal matrix of the identified rotation
+    result$B = t(chol(result$SIGMA)) %*% result$Q    # structural impact matrix
     if(is.null(dd)){ dd = copula::indepTestSim(n=result$dim_T, p=result$dim_K, verbose=F) }
-    args_id = list(method=x$method, dd=dd, itermax=itermax, steptol=steptol, iter2=iter2, ...)
+    args_id  = list(method=x$method, dd=dd, itermax=itermax, steptol=steptol, iter2=iter2, ...)
     ### Same defaults as in https://github.com/alexanderlange53/svars/blob/master/R/bootstrap_mb.R#L87
     
   }else{
     warning("svars method '",  x$method,"' is not fully supported in pvars.")
-    args_id = list(method=x$method, ...)
+    result$B = x$B  # structural impact matrix
+    args_id  = list(method=x$method, ...)
   }
   
   # return result

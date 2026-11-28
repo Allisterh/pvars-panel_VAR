@@ -8,6 +8,7 @@ pid.grt(
   x,
   LR = NULL,
   SR = NULL,
+  cov_u = "OMEGA",
   start = NULL,
   max.iter = 100,
   conv.crit = 1e-07,
@@ -22,6 +23,12 @@ Panel of VAR objects estimated under rank-restriction.}
 \item{LR}{Matrix. The restricted long-run impact matrix.}
 
 \item{SR}{Matrix. The restricted contemporaneous impact matrix.}
+
+\item{cov_u}{Character. Selection of the estimated residual covariance matrices \eqn{\hat{\Sigma}_{u,i}} 
+to be used in the identification procedure. 
+Either \code{'OMEGA'} (the default) for \eqn{\hat{U}_i \hat{U}_i'/T_i} as used in \code{\link[vars]{SVEC}}
+or \code{'SIGMA'} for \eqn{\hat{U}_i \hat{U}_i'/(T_i - n_{z,i})}, which corrects for the number of regressors \eqn{n_{z,i}}. 
+Both character options refer to the name of the respective estimate in the '\code{varx}' objects.}
 
 \item{start}{Vector. The starting values for \eqn{\gamma}, 
 set by \code{\link[stats]{rnorm}} if \code{NULL} (the default).}

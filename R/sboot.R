@@ -216,7 +216,7 @@ sboot.mb <- function(x, b.length=1, n.ahead=20, n.boot=500, n.cores=1, fix_beta=
       alpha_oc = aux_oc(star_var$alpha)
       beta_oc  = if(fix_beta){ beta_oc }else{ aux_oc(star_beta[1:dim_K, ]) }
       star_XI  = aux_vec2vma(GAMMA=star_var$GAMMA, alpha_oc=alpha_oc, beta_oc=beta_oc, dim_p=dim_p, B=NULL, n.ahead="XI")
-      star_B   = aux_idGRT(OMEGA=star_var$OMEGA, XI=star_XI, 
+      star_B   = aux_idGRT(Ucov=star_var[[args_id$cov_u]], XI=star_XI, 
                            dim_T=dim_T, LR=args_id$LR, SR=args_id$SR, 
                            start=args_id$start, max.iter=args_id$max.iter, 
                            conv.crit=args_id$conv.crit, maxls=args_id$maxls)$SR
@@ -571,7 +571,7 @@ sboot.pmb <- function(x, b.dim=c(1, 1), n.ahead=20, n.boot=500, n.cores=1, fix_b
       S.pid$B    = S.pid$MG_B$mean
       
     }else if(args_pid$method == "SVECM"){
-      S.pid = pid.grt(S.pvarx, LR=args_pid$LR, SR=args_pid$SR, start=args_pid$start, 
+      S.pid = pid.grt(S.pvarx, LR=args_pid$LR, SR=args_pid$SR, cov_u=args_pid$cov_u, start=args_pid$start, 
                       max.iter=args_pid$max.iter, conv.crit=args_pid$conv.crit, maxls=args_pid$maxls)
       
     }else if(args_pid$method == "Distance covariances"){

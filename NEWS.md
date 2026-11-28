@@ -5,6 +5,37 @@ subtitle: pvars - VAR Modeling for Heterogeneous Panels
           | development repository <https://github.com/Lenni89/pvars>
 ---
 ***
+# pvars (development version)
+
+### Bug Fixes: 
+* `as.varx.svars` now rescales the structural impact matrix `B` of SVAR models 
+identified by Cholesky decomposition, distance covariances, or Cramer-von Mises 
+distance to the least-squares covariance matrix `SIGMA`, whose degrees of freedom 
+account for all deterministic and exogenous regressors. Previously, `B` relied on 
+the covariance matrix of **svars**, which counts a constant only. Thereby, `B` 
+is consistent with its bootstrap counterparts in `sboot.mb`. If the VAR model 
+contains further regressors than a constant, the coerced `B` differs from the 
+original one in **svars** by a scalar factor.
+* `fevd.id` now calculates the forecast error variance by the model-implied 
+covariance matrix `B B'` if all shocks are identified. Previously, the FEVD of 
+SVAR models identified by `OMEGA`, e.g. via `id.grt` or `id.iv`, added up to 
+less than 100% even under full identification. In accordance with **vars** and 
+**svars**, over-identified SVAR models are decomposed by their model-implied 
+forecast error variance, too. Under partial identification, `fevd.id` uses the 
+covariance matrix `cov_u` that has been used for the identification of `B`.
+
+### Features: 
+* `id.grt` and `pid.grt` now allow selecting the residual covariance matrix via 
+`cov_u`, as in `id.iv` and `pid.iv`. The default `cov_u="OMEGA"` maintains the 
+previous results.
+
+### Changes or Improvements: 
+* `as.varx.svars` additionally returns the orthogonal matrix `Q` of the 
+identified rotation.
+* `plot.svarfevd` now displays the full range of 0 to 100% on the y-axis, also 
+if the FEVD do not add up to 100% under partial identification.
+
+***
 # pvars 1.2.0
 
 ### Features: 

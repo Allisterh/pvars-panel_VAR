@@ -17,6 +17,10 @@ A list of class '\code{varx}'. Objects of this class contain the elements:
   lagged variables.}
 \item{B}{Matrix. The \eqn{(K \times S)} structural impact matrix of the SVAR model 
   or an identity matrix \eqn{I_K} as a placeholder for the unidentified VAR model.}
+\item{Q}{Matrix. The \eqn{(K \times K)} orthogonal matrix of the identified rotation
+  \eqn{B = P Q}, where \eqn{P} is the lower-triangular Cholesky factor of \code{SIGMA}.
+  Available if transformed from an SVAR model of class '\code{svars}' that was identified 
+  by Cholesky decomposition, distance covariances, or Cramer-von Mises distance.}
 \item{beta}{Matrix. The \eqn{((K+n_{d1}) \times r)} cointegrating matrix of the VAR model 
   if transformed from a rank-restricted VECM.}
 \item{SIGMA}{Matrix. The \eqn{(K \times K)} residual covariance matrix estimated by least-squares.}

@@ -22,6 +22,17 @@ A list of class '\code{svarfevd}' holding the forecast error variance decomposit
 Calculates the forecast error variance decomposition. Respects SVAR 
   models of cases \eqn{S \neq K}, i.e. partially identified or excess shocks, too.
 }
+\details{
+If all \eqn{S \ge K} shocks are identified, the forecast error variance 
+  is calculated from the structural model, i.e. by the model-implied covariance 
+  matrix \eqn{B B'} of the reduced-form errors. In accordance with \strong{vars} 
+  and \strong{svars}, the contributions thus add up to 100\%, also under 
+  over-identifying restrictions. In case of partial identification \eqn{S < K}, 
+  the forecast error variance is calculated from the estimated covariance matrix 
+  \eqn{\hat{\Sigma}_{u}} that has been used in the identification procedure, 
+  i.e. '\code{cov_u}' for proxy SVAR models and '\code{SIGMA}' otherwise. 
+  The contributions of the identified shocks then add up to less than 100\%.
+}
 \examples{
 data("PCIT")
 names_k = c("APITR", "ACITR", "PITB", "CITB", "GOV", "RGDP", "DEBT")
