@@ -29,7 +29,7 @@ test_that("irf.*() and fevd.*() provide the same results for 'svars', 'L.varx', 
   # calculate FEVD #
   n.ahead = 3
   R.fevd_svars = svars:::fevd.svars(R.svars, n.ahead=n.ahead)
-  R.fevd_varx  = fevd.id(R.svars, n.ahead=n.ahead)
+  R.fevd_varx  = fevd.varx(R.svars, n.ahead=n.ahead)
   
   # calculate IRF #
   R.irf_svars = svars:::irf.svars(R.svars, n.ahead=n.ahead)

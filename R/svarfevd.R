@@ -5,7 +5,9 @@
 #'   models of cases \eqn{S \neq K}, i.e. partially identified or excess shocks, too.
 #'
 #' @param x SVAR object of class '\code{id}' or any other 
-#'   that will be \link[=as.varx]{coerced} to ('\code{id}', '\code{varx}').
+#'   that will be \link[=as.varx]{coerced} to ('\code{id}', '\code{varx}'). 
+#'   Since the FEVD requires orthogonal shocks, reduced-form VAR objects 
+#'   of class '\code{varx}' without identification will be rejected.
 #' @param n.ahead Integer specifying the steps ahead, i.e. the horizon of the FEVD.
 #' @param ... Currently not used.
 #'
@@ -44,12 +46,16 @@
 #' plot(fevd(R.idBL, n.ahead=20))
 #'
 #' @import vars
-#' @method fevd id
+#' @method fevd varx
 #' @export
 #' 
-fevd.id <- function(x, n.ahead=10, ...){
+fevd.varx <- function(x, n.ahead=10, ...){
   # define
   x = as.varx(x)
+  if(!inherits(x, "id")){
+    stop("The FEVD requires orthogonal shocks. Please identify the SVAR model first, ", 
+         "e.g. by 'id.iv', 'id.grt', or 'svars::id.chol'.")
+  }
   A = x$A
   B = x$B
   dim_p = x$dim_p

@@ -16,12 +16,12 @@ the covariance matrix of **svars**, which counts a constant only. Thereby, `B`
 is consistent with its bootstrap counterparts in `sboot.mb`. If the VAR model 
 contains further regressors than a constant, the coerced `B` differs from the 
 original one in **svars** by a scalar factor.
-* `fevd.id` now calculates the forecast error variance by the model-implied 
+* `fevd.varx` now calculates the forecast error variance by the model-implied 
 covariance matrix `B B'` if all shocks are identified. Previously, the FEVD of 
 SVAR models identified by `OMEGA`, e.g. via `id.grt` or `id.iv`, added up to 
 less than 100% even under full identification. In accordance with **vars** and 
 **svars**, over-identified SVAR models are decomposed by their model-implied 
-forecast error variance, too. Under partial identification, `fevd.id` uses the 
+forecast error variance, too. Under partial identification, `fevd.varx` uses the 
 covariance matrix `cov_u` that has been used for the identification of `B`.
 
 ### Features: 
@@ -30,6 +30,9 @@ covariance matrix `cov_u` that has been used for the identification of `B`.
 previous results.
 
 ### Changes or Improvements: 
+* `fevd.id` has been renamed into `fevd.varx` to dispatch on the parent class 
+'varx' as all other S3 methods. Unidentified VAR models of class 'varx' are 
+rejected with an informative error since the FEVD requires orthogonal shocks.
 * `as.varx.svars` additionally returns the orthogonal matrix `Q` of the 
 identified rotation.
 * `plot.svarfevd` now displays the full range of 0 to 100% on the y-axis, also 
