@@ -118,7 +118,7 @@ Kamps, C. (2006):
   \emph{IMF Staff Papers}, 53, pp. 120-150.
 }
 \seealso{
-Other data sets: 
+Other data sets:
 \code{\link{ERPT}},
 \code{\link{EURO}},
 \code{\link{EU_w}},

@@ -106,10 +106,10 @@ Pfaff, B. (2008):
   and for the bootstrap procedures in \code{\link{sboot.pmb}}, 
   both provided by the \strong{pvars} package.
 
-Other panel identification functions: 
-\code{\link{pid.chol}()},
-\code{\link{pid.cvm}()},
-\code{\link{pid.dc}()},
-\code{\link{pid.iv}()}
+Other panel identification functions:
+\code{\link[=pid.chol]{pid.chol()}},
+\code{\link[=pid.cvm]{pid.cvm()}},
+\code{\link[=pid.dc]{pid.dc()}},
+\code{\link[=pid.iv]{pid.iv()}}
 }
 \concept{panel identification functions}

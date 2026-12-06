@@ -5,7 +5,7 @@ subtitle: pvars - VAR Modeling for Heterogeneous Panels
           | development repository <https://github.com/Lenni89/pvars>
 ---
 ***
-# pvars (development version)
+# pvars 1.3.0
 
 ### Bug Fixes: 
 * `as.varx.svars` now rescales the structural impact matrix `B` of SVAR models 

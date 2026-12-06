@@ -45,7 +45,7 @@ Herwartz, H., and Wang, S. (2024):
   \emph{Journal of Applied Econometrics}, 39 (4), pp. 620-639.
 }
 \seealso{
-Other data sets: 
+Other data sets:
 \code{\link{ERPT}},
 \code{\link{EU_w}},
 \code{\link{ICAP}},

@@ -160,7 +160,7 @@ Yang, M. (2002):
   \emph{Econometrics Journal}, 5, pp. 374-386.
 }
 \seealso{
-Other specification functions: 
-\code{\link{speci.factors}()}
+Other specification functions:
+\code{\link[=speci.factors]{speci.factors()}}
 }
 \concept{specification functions}

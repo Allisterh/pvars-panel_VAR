@@ -41,7 +41,7 @@ Banerjee, A., and Carrion-i-Silvestre, J. L. (2015):
   \emph{Journal of Applied Econometrics}, 30 (1), pp. 1-23.
 }
 \seealso{
-Other data sets: 
+Other data sets:
 \code{\link{EURO}},
 \code{\link{EU_w}},
 \code{\link{ICAP}},

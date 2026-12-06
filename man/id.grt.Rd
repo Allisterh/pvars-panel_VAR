@@ -94,7 +94,7 @@ Pfaff, B. (2008):
   model specifications in \code{\link{VECM}} and for the bootstrap procedures 
   in \code{\link{sboot.mb}}, both provided by the \strong{pvars} package.
 
-Other identification functions: 
-\code{\link{id.iv}()}
+Other identification functions:
+\code{\link[=id.iv]{id.iv()}}
 }
 \concept{identification functions}

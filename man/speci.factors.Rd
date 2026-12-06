@@ -127,7 +127,7 @@ Onatski, A. (2010):
   \emph{Review of Economics and Statistics}, 92, pp. 1004-1016.
 }
 \seealso{
-Other specification functions: 
-\code{\link{speci.VAR}()}
+Other specification functions:
+\code{\link[=speci.VAR]{speci.VAR()}}
 }
 \concept{specification functions}

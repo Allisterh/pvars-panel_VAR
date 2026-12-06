@@ -1,10 +1,10 @@
 bibentry(
     bibtype = "TechReport",
-    title   = "The {pvars} {R}-Package: VAR Modeling for Heterogeneous Panels",
+    title   = "The {R} Package {pvars}: VAR Modeling for Heterogeneous Panels",
     author  = c(person(given  = "Lennart Friedrich Thomas",
                        family = "Empting",
                        email  = "lennart.empting@vwl.uni-due.de")),
-    year    = "2025",
+    year    = "2026",
     institution = "CRAN",
     url     = "https://CRAN.R-project.org/package=pvars",
     header  = "To cite pvars in publications use:"

@@ -68,32 +68,42 @@ export(speci.factors)
 import(ggplot2)
 import(svars)
 import(vars)
-importFrom(DEoptim,DEoptim)
-importFrom(DEoptim,DEoptim.control)
+importFrom(DEoptim,
+  DEoptim,
+  DEoptim.control
+)
 importFrom(copula,indepTestSim)
 importFrom(pbapply,pblapply)
 importFrom(reshape2,melt)
 importFrom(scales,hue_pal)
-importFrom(stats,.lm.fit)
-importFrom(stats,coef)
-importFrom(stats,cor)
-importFrom(stats,cov)
-importFrom(stats,optim)
-importFrom(stats,pchisq)
-importFrom(stats,pf)
-importFrom(stats,pgamma)
-importFrom(stats,pnorm)
-importFrom(stats,qnorm)
-importFrom(stats,quantile)
-importFrom(stats,resid)
-importFrom(stats,residuals)
-importFrom(stats,rnorm)
-importFrom(stats,var)
-importFrom(steadyICA,W2theta)
-importFrom(steadyICA,steadyICA)
-importFrom(utils,combn)
-importFrom(utils,head)
-importFrom(utils,tail)
-importFrom(utils,toLatex)
-importFrom(vars,Bcoef)
-importFrom(vars,vec2var)
+importFrom(stats,
+  .lm.fit,
+  coef,
+  cor,
+  cov,
+  optim,
+  pchisq,
+  pf,
+  pgamma,
+  pnorm,
+  qnorm,
+  quantile,
+  resid,
+  residuals,
+  rnorm,
+  var
+)
+importFrom(steadyICA,
+  W2theta,
+  steadyICA
+)
+importFrom(utils,
+  combn,
+  head,
+  tail,
+  toLatex
+)
+importFrom(vars,
+  Bcoef,
+  vec2var
+)

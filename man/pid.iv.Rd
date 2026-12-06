@@ -126,10 +126,10 @@ Empting, L. F. T., Oeztuerk, S., Maxand, S., and Wagner, K. (2026):
   "Inference in Panel SVARs with Two-Way Dependence", arXiv:2610.11898 [econ.EM].
 }
 \seealso{
-Other panel identification functions: 
-\code{\link{pid.chol}()},
-\code{\link{pid.cvm}()},
-\code{\link{pid.dc}()},
-\code{\link{pid.grt}()}
+Other panel identification functions:
+\code{\link[=pid.chol]{pid.chol()}},
+\code{\link[=pid.cvm]{pid.cvm()}},
+\code{\link[=pid.dc]{pid.dc()}},
+\code{\link[=pid.grt]{pid.grt()}}
 }
 \concept{panel identification functions}

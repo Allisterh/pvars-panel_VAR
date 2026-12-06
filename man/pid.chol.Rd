@@ -55,10 +55,10 @@ Sims, C. A. (1980):
   \emph{Econometrica}, 48, pp. 1-48.
 }
 \seealso{
-Other panel identification functions: 
-\code{\link{pid.cvm}()},
-\code{\link{pid.dc}()},
-\code{\link{pid.grt}()},
-\code{\link{pid.iv}()}
+Other panel identification functions:
+\code{\link[=pid.cvm]{pid.cvm()}},
+\code{\link[=pid.dc]{pid.dc()}},
+\code{\link[=pid.grt]{pid.grt()}},
+\code{\link[=pid.iv]{pid.iv()}}
 }
 \concept{panel identification functions}

@@ -41,7 +41,7 @@ Mark, N. C., and Sul, D. (2003):
   \emph{Oxford Bulletin of Economics and Statistics}, 65, pp. 655-680.
 }
 \seealso{
-Other data sets: 
+Other data sets:
 \code{\link{ERPT}},
 \code{\link{EURO}},
 \code{\link{EU_w}},

@@ -139,10 +139,10 @@ Lange, A., Dalheimer, B., Herwartz, H., and Maxand, S. (2021):
   Note that \code{\link{pid.cvm}} relies on a modification of their procedure and 
   thus performs ICA on the pre-whitened shocks '\code{eps0}' directly.
 
-Other panel identification functions: 
-\code{\link{pid.chol}()},
-\code{\link{pid.dc}()},
-\code{\link{pid.grt}()},
-\code{\link{pid.iv}()}
+Other panel identification functions:
+\code{\link[=pid.chol]{pid.chol()}},
+\code{\link[=pid.dc]{pid.dc()}},
+\code{\link[=pid.grt]{pid.grt()}},
+\code{\link[=pid.iv]{pid.iv()}}
 }
 \concept{panel identification functions}

@@ -150,7 +150,7 @@ Lange, A., Dalheimer, B., Herwartz, H., and Maxand, S. (2021):
 \ldots the individual identification approaches 
   by Lange et al. (2021) in \strong{svars}.
 
-Other identification functions: 
-\code{\link{id.grt}()}
+Other identification functions:
+\code{\link[=id.grt]{id.grt()}}
 }
 \concept{identification functions}

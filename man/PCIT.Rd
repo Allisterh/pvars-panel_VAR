@@ -47,7 +47,7 @@ Mertens, K., and Ravn, M. O. (2019):
   United States: Reply", \emph{American Economic Review}, 109, pp. 2679-2691.
 }
 \seealso{
-Other data sets: 
+Other data sets:
 \code{\link{ERPT}},
 \code{\link{EURO}},
 \code{\link{EU_w}},

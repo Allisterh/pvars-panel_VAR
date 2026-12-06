@@ -44,7 +44,7 @@ Calderon, C., Moral-Benito, E., and Serven, L. (2015):
   \emph{Journal of Applied Econometrics}, 30 (2), pp. 177-198.
 }
 \seealso{
-Other data sets: 
+Other data sets:
 \code{\link{ERPT}},
 \code{\link{EURO}},
 \code{\link{EU_w}},
